@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Save, Loader2, BookOpen } from 'lucide-react';
 import { api } from '../services/api';
-import { UserInput } from '../types/user';
+import { type UserInput } from '../types/user';
 import toast from 'react-hot-toast';
 
 export const Register: React.FC = () => {

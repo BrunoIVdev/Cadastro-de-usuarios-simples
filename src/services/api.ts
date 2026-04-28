@@ -1,4 +1,4 @@
-import { User, UserInput } from '../types/user';
+import { type User, type UserInput } from '../types/user';
 
 const STORAGE_KEY = '@plataforma-ensino:users';
 

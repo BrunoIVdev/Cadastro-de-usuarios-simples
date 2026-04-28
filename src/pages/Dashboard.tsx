@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Pencil, Trash2, Loader2, Users } from 'lucide-react';
 import { api } from '../services/api';
-import { User } from '../types/user';
+import { type User } from '../types/user';
 import toast from 'react-hot-toast';
 
 export const Dashboard: React.FC = () => {
