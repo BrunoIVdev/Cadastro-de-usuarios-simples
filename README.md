@@ -1,68 +1,75 @@
-React + TypeScript + Vite
-Este template fornece uma configuração mínima para colocar o React funcionando no Vite com HMR (Hot Module Replacement) e algumas regras do ESLint.
+traduza todo esse README para PT-BR
 
-Atualmente, dois plugins oficiais estão disponíveis:
+# React + TypeScript + Vite
 
-@vitejs/plugin-react utiliza Oxc
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-@vitejs/plugin-react-swc utiliza SWC
+Currently, two official plugins are available:
 
-React Compiler (Compilador do React)
-O React Compiler não está habilitado neste template devido ao seu impacto no desempenho de desenvolvimento e build. Para adicioná-lo, consulte esta documentação.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-Expandindo a configuração do ESLint
-Se você estiver desenvolvendo uma aplicação para produção, recomendamos atualizar a configuração para habilitar regras de lint baseadas em tipos (type-aware):
+## React Compiler
 
-JavaScript
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
 export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Outras configurações...
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-      // Remova tseslint.configs.recommended e substitua por este:
-      tseslint.configs.recommendedTypeChecked,
-      // Alternativamente, use este para regras mais rigorosas:
-      tseslint.configs.strictTypeChecked,
-      // Opcionalmente, adicione este para regras estilísticas:
-      tseslint.configs.stylisticTypeChecked,
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-      // Outras configurações...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // outras opções...
-    },
-  },
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
 ])
-Você também pode instalar eslint-plugin-react-x e eslint-plugin-react-dom para regras de lint específicas do React:
+```
 
-JavaScript
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
 // eslint.config.js
 import reactX from 'eslint-plugin-react-x'
 import reactDom from 'eslint-plugin-react-dom'
 
 export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Outras configurações...
-      // Habilita regras de lint para React
-      reactX.configs['recommended-typescript'],
-      // Habilita regras de lint para React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // outras opções...
-    },
-  },
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
 ])
+```
